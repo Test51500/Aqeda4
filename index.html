@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار عقيدة 4 التفاعلي - نسخة الطلاب</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#0b1120;
+  --panel:#111827;
+  --card:rgba(15,23,42,.94);
+  --ink:#f8fafc;
+  --muted:#cbd5e1;
+  --soft:#1f2937;
+  --border:rgba(148,163,184,.34);
+  --primary:#60a5fa;
+  --primaryText:#06111f;
+  --green:#22c55e;
+  --red:#fb7185;
+  --yellow:#f59e0b;
+  --purple:#a78bfa;
+  --shadow:0 18px 45px rgba(0,0,0,.30);
+}
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg:#f6f7fb;
+  --panel:#ffffff;
+  --card:rgba(255,255,255,.97);
+  --ink:#111827;
+  --muted:#475569;
+  --soft:#eef2ff;
+  --border:#d9e2ef;
+  --primary:#2563eb;
+  --primaryText:#ffffff;
+  --green:#16a34a;
+  --red:#dc2626;
+  --yellow:#d97706;
+  --purple:#7c3aed;
+  --shadow:0 14px 35px rgba(15,23,42,.08);
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(96,165,250,.23), transparent 33rem),
+    radial-gradient(circle at bottom left, rgba(34,197,94,.12), transparent 30rem),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+}
+.hero {
+  background:linear-gradient(135deg, rgba(2,6,23,.98), rgba(30,64,175,.90));
+  color:white;
+  padding:26px 18px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+body[data-theme="light"] .hero { background:linear-gradient(135deg,#0f172a,#2563eb); }
+.hero-inner {
+  max-width:1120px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  align-items:center;
+}
+.eyebrow {
+  display:inline-block;
+  font-size:13px;
+  padding:4px 10px;
+  border-radius:999px;
+  color:#bfdbfe;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.10);
+  margin-bottom:10px;
+}
+.hero h1 { margin:0 0 8px; font-size:clamp(28px,5vw,43px); }
+.hero p { margin:0; color:#e0f2fe; max-width:760px; }
+.hero-stats { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.hero-stats span {
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(15,23,42,.38);
+  font-size:13px;
+}
+.container { max-width:1120px; margin:0 auto; padding:18px; }
+.tabs {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:14px 0;
+  padding:8px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:rgba(11,17,32,.70);
+  backdrop-filter:blur(14px);
+}
+body[data-theme="light"] .tabs { background:rgba(246,247,251,.78); }
+button {
+  border:0;
+  border-radius:12px;
+  padding:11px 14px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:15px;
+  background:var(--primary);
+  color:var(--primaryText);
+}
+button:hover { filter:brightness(1.06); }
+button.secondary { background:#64748b; color:white; }
+button.danger { background:#be123c; color:white; }
+button.success { background:var(--green); color:#052e16; }
+body[data-theme="light"] button.success { color:white; }
+button.ghost {
+  background:transparent;
+  color:var(--primary);
+  border:1px solid var(--primary);
+}
+button.review-btn {
+  background:rgba(167,139,250,.16);
+  color:#ddd6fe;
+  border:1px solid rgba(167,139,250,.45);
+}
+body[data-theme="light"] button.review-btn { color:#5b21b6; background:#f3e8ff; }
+.tab {
+  background:transparent;
+  color:var(--muted);
+  border:1px solid transparent;
+}
+.tab.active {
+  background:var(--primary);
+  color:var(--primaryText);
+}
+.panel { display:none; }
+.panel.active { display:block; }
+.card,.summary-section {
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:18px;
+  padding:18px;
+  margin:14px 0;
+  backdrop-filter:blur(12px);
+}
+.ai-notice {
+  background:rgba(245,158,11,.14);
+  border:1px solid rgba(245,158,11,.42);
+  border-right:6px solid var(--yellow);
+  border-radius:16px;
+  padding:14px 16px;
+  color:#fde68a;
+  margin-bottom:16px;
+}
+body[data-theme="light"] .ai-notice { color:#7c2d12; background:#fff7ed; border-color:#fed7aa; }
+.ai-notice span { display:block; margin-top:4px; color:var(--muted); font-weight:500; }
+.controls {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+  align-items:end;
+}
+label { display:block; font-weight:800; margin-bottom:6px; }
+select,input[type=number] {
+  width:100%;
+  padding:11px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--ink);
+  font-size:15px;
+}
+.quick-actions { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 8px; }
+.hint,.small,.meta { color:var(--muted); }
+.helper {
+  border:1px dashed var(--border);
+  background:rgba(96,165,250,.08);
+  padding:10px 12px;
+  border-radius:14px;
+  color:var(--muted);
+  margin-top:12px;
+}
+#quizArea { display:none; border-top:4px solid var(--primary); scroll-margin-top:18px; }
+#resultPanel { display:none; }
+.quiz-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.badge {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 9px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:800;
+  color:#bfdbfe;
+  border:1px solid rgba(96,165,250,.28);
+  background:rgba(96,165,250,.16);
+}
+body[data-theme="light"] .badge { color:#1e3a8a; background:#dbeafe; }
+.progress-wrap {
+  height:12px;
+  background:rgba(148,163,184,.22);
+  border-radius:999px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress-bar {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--primary),var(--green));
+  transition:width .25s;
+}
+.question-title {
+  font-size:clamp(20px,3vw,26px);
+  font-weight:900;
+  margin:14px 0;
+}
+.options { display:grid; gap:10px; margin:12px 0; }
+.option {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:13px;
+  cursor:pointer;
+  transition:.12s;
+}
+.option:hover { transform:translateY(-1px); border-color:var(--primary); background:rgba(96,165,250,.10); }
+.option.selected { border-color:var(--primary); background:rgba(96,165,250,.18); }
+.option.correct { border-color:var(--green); background:rgba(34,197,94,.18); }
+.option.wrong { border-color:var(--red); background:rgba(251,113,133,.18); }
+.feedback {
+  display:none;
+  margin-top:12px;
+  border-radius:14px;
+  padding:12px;
+}
+.feedback.ok {
+  display:block;
+  background:rgba(34,197,94,.16);
+  border:1px solid rgba(34,197,94,.35);
+  color:#bbf7d0;
+}
+.feedback.bad {
+  display:block;
+  background:rgba(251,113,133,.16);
+  border:1px solid rgba(251,113,133,.35);
+  color:#fecdd3;
+}
+body[data-theme="light"] .feedback.ok { color:#14532d; background:#dcfce7; }
+body[data-theme="light"] .feedback.bad { color:#7f1d1d; background:#fee2e2; }
+.quiz-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:14px;
+}
+#nextBtn { display:none; }
+#finishBtn { margin-inline-start:auto; }
+.num-input { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+.num-input input { max-width:190px; }
+.result-grid,.unit-report-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+}
+.result-box,.unit-box {
+  background:rgba(148,163,184,.10);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+}
+.result-box strong,.unit-box strong { display:block; font-size:26px; }
+.unit-box.weak { border-color:rgba(251,113,133,.65); }
+.unit-box.good { border-color:rgba(34,197,94,.65); }
+.review-item {
+  border-right:5px solid var(--border);
+  padding:11px 12px;
+  margin:8px 0;
+  border-radius:12px;
+  background:rgba(148,163,184,.08);
+}
+.review-item.ok { border-color:var(--green); }
+.review-item.bad { border-color:var(--red); }
+.review-item.marked { border-color:var(--purple); }
+.summary-section h2 {
+  color:var(--primary);
+  border-bottom:2px solid var(--border);
+  padding-bottom:8px;
+}
+.theme-toggle {
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  color:white;
+}
+@media(max-width:720px){
+  .hero-inner { flex-direction:column; align-items:flex-start; }
+  .theme-toggle { width:100%; }
+  #finishBtn { margin-inline-start:0; }
+}
+</style>
+</head>
+<body data-theme="dark">
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">نسخة الطلاب</span>
+      <h1>اختبار عقيدة 4 التفاعلي</h1>
+      <p>اختبار تدريبي شامل مع تقرير حسب الأبواب، تعليم الأسئلة للمراجعة، وإعادة اختبار الأخطاء.</p>
+      <div class="hero-stats">
+        <span>٦ أبواب</span>
+        <span id="heroQuestionCount">بنك الأسئلة</span>
+        <span>الوضع الليلي افتراضي</span>
+      </div>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" type="button"><span id="themeIcon">☀️</span> <span id="themeLabel">الوضع الفاتح</span></button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab" onclick="showTab('summary')">الملخص المعتمد</button>
+    <button class="tab active" onclick="showTab('quiz')">الاختبار التفاعلي</button>
+    <button class="tab" onclick="showTab('bank')">بنك الأسئلة</button>
+  </div>
+
+  <div id="summary" class="panel">
+    <div class="card">
+      <div class="ai-notice"><strong>تنبيه مهم:</strong> هذا الاختبار مُعدّ بمساعدة الذكاء الاصطناعي للمراجعة والتدريب فقط.<span>قد يقع خطأ في صياغة السؤال، أو التصحيح، أو ترتيب المعلومة؛ لذلك فالأصل المعتمد دائمًا هو المقرر الرسمي والمصدر الرئيسي، خصوصًا في الألفاظ والتعاريف العقدية الدقيقة.</span></div>
+      <h2>الملخص المعتمد</h2>
+      <p class="hint">هذا الملخص للمراجعة السريعة، وليس بديلًا عن المقرر.</p>
+    </div>
+    <section class='summary-section'><h2>أولًا: مراتب الدين الثلاث ومسائل الإيمان</h2><p>لدين الإسلام مراتب ثلاث: الإسلام، فالإيمان، فالإحسان. وأصل هذا الباب حديث جبريل عليه السلام، وفي آخره قال النبي ﷺ: «هذا جبريل أتاكم يعلمكم دينكم».<br><br>الإسلام: الاستسلام لله بالتوحيد، والانقياد له بالطاعة، والبراءة من الشرك وأهله. وأركانه: شهادة أن لا إله إلا الله وأن محمدًا رسول الله، إقامة الصلاة، إيتاء الزكاة، صيام رمضان، حج بيت الله الحرام.<br><br>الإيمان: تصديق القلب، وقول اللسان، وعمل الجوارح. وأركانه: الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره. والإيمان شعب متعددة؛ فأفضلها قول لا إله إلا الله، وأدناها إماطة الأذى عن الطريق، والحياء شعبة من الإيمان.<br><br>الإحسان: أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك. وله مقامان: مقام المشاهدة، ومقام الإخلاص والمراقبة لله تعالى.<br><br>الإيمان في اللغة: التصديق الذي معه أمن وثقة. والأعمال داخلة في مسمى الإيمان وهي جزء منه وليست خارجة عنه. والإيمان يزيد وينقص. وقاعدة الإسلام والإيمان: إذا افترق الإسلام والإيمان اجتمعا، وإذا اجتمعا افترقا.</p></section>
+<section class='summary-section'><h2>ثانيًا: الكبيرة وحكم مرتكبها</h2><p>تسمى مسائل الإسلام والإيمان والكفر والنفاق بمسائل الأسماء والأحكام. والذنوب صغائر وكبائر. وضابط الكبيرة: كل ذنب ختمه الله بنار، أو غضب، أو لعنة، أو عذاب.<br><br>مرتكب الكبيرة عند أهل السنة: مؤمن ناقص الإيمان، مؤمن بإيمانه فاسق بكبيرته، ولا يكفرونه ولا يخرجونه من دائرة الإسلام. وفي الآخرة هو تحت رحمة الله ومشيئته؛ إن شاء عفا عنه، وإن شاء عذبه بقدر ذنوبه، ثم يخرجه من النار ولا يخلد فيها.<br><br>الخوارج أخرجوا عصاة الموحدين من الإسلام بالكلية. والمعتزلة قالوا: في منزلة بين المنزلتين، وحكموا بخلوده في النار. والمرجئة قالوا: مؤمن كامل الإيمان ولا يضر مع الإيمان ذنب.<br><br>التوبة: الرجوع والعودة إلى الله تعالى والإنابة إليه. شروطها في حق الله: الإقلاع عن المعصية، والندم على فعلها، والعزم ألا يعود إليها أبدًا. ويضاف في حق الآدمي: أن يبرأ من حق صاحبه.</p></section>
+<section class='summary-section'><h2>ثالثًا: نواقض الإيمان</h2><p>الكفر في اللغة: الستر والتغطية. وفي الاصطلاح: خلاف الإيمان وضده. والردة: رجوع المسلم عن الإسلام إلى الكفر.<br><br>الكفر أكبر وأصغر. الأكبر مخرج عن الملة، محبط للعمل، مخلد في النار. والأصغر لا يخرج عن الملة ولا يخلد صاحبه في النار.<br><br>التكفير أمر خطير؛ فلا يكفر إلا من كفره الله ورسوله. والحكم بالكفر على المعين يحتاج اجتماع الشروط وانتفاء الموانع، ومنها: الجهل، والخطأ الناتج عن اجتهاد معتبر، والنسيان، والإكراه، والتأويل.<br><br>الشرك: أن يصرف العبد حقًا من حقوق الله تعالى أو نوعًا من أنواع العبادة لغير الله. وهو أكبر وأصغر. والنفاق أكبر وأصغر. والبدعة: طريقة في الدين مخترعة، تضاهي الطريقة الشرعية، يقصد بالسلوك عليها المبالغة في التعبد لله تعالى.</p></section>
+<section class='summary-section'><h2>رابعًا: الإيمان بالقضاء والقدر</h2><p>قال الإمام أحمد: القدر قدرة الله على العباد. ومعناه أن الله قدر مقادير الخلائق قبل أن يخلق السماوات والأرض بخمسين ألف سنة، وكتب ذلك في اللوح المحفوظ.<br><br>مراتب القدر أربع: العلم، والكتابة، والمشيئة، والخلق. الإرادة الكونية تستلزم الوقوع ولا تستلزم المحبة. والإرادة الشرعية تستلزم المحبة ولا تستلزم الوقوع.<br><br>لا يجوز الاحتجاج بالقدر على المعاصي؛ فالقدر يحتج به في المصائب لا في المعائب. والعبد فاعل على الحقيقة وله مشيئة واختيار، لكنها لا تخرج عن مشيئة الله تعالى وقدرته. وأهل السنة وسط بين القدرية والجبرية.</p></section>
+<section class='summary-section'><h2>خامسًا: الإيمان باليوم الآخر</h2><p>الإيمان باليوم الآخر هو الإيمان بكل ما ورد في كتاب الله وسنة نبيه ﷺ من أمور الموت والقبر وفتنته ونعيمه وعذابه، وما يقع يوم القيامة، مع الاعتقاد الجازم بوقوعه وأن الله استأثر بالعلم بوقته.<br><br>يشمل: أشراط الساعة، والنفخ في الصور، والبعث، والحشر، والصحف، والموازين، والحساب، والجزاء، والشفاعة، والصراط، والحوض، والجنة والنار.<br><br>من علامات الساعة الصغرى: بعثة النبي ﷺ، والتطاول في البنيان، وتضييع الأمانة، وظهور الفتن. ومن الكبرى: خروج المسيح الدجال، ونزول عيسى عليه السلام، وخروج يأجوج ومأجوج، وطلوع الشمس من مغربها، والنار التي تحشر الناس.<br><br>الميزان حقيقي، والصراط جسر حقيقي منصوب على متن جهنم، والحوض حق، والجنة والنار حق وهما مخلوقتان موجودتان الآن.</p></section>
+<section class='summary-section'><h2>سادسًا: الصحابة والقرابة والإمامة</h2><p>الصحابي: كل من لقي النبي ﷺ مؤمنًا به، ومات على الإسلام، ولو تخللت ذلك ردة. والصحابة هم نقلة الوحي وحفظة السنة.<br><br>أفضل الصحابة الخلفاء الراشدون: أبو بكر، ثم عمر، ثم عثمان، ثم علي رضي الله عنهم. ومن أصول أهل السنة: سلامة قلوبهم وألسنتهم لأصحاب رسول الله ﷺ.<br><br>المراد بآل بيت النبي ﷺ في النصوص الشرعية: من تحرم عليهم الصدقة، ومنهم آل علي وآل جعفر وآل عقيل وآل العباس، ويلحق بهم بنو المطلب، ويدخل أزواج النبي ﷺ في أهل بيته.<br><br>الإمامة في الاصطلاح: خلافة عن صاحب الشرع في حراسة الدين وسياسة الدنيا به. وتنعقد بعهد الإمام، أو اختيار أهل الحل والعقد، أو القهر والغلبة. وطاعة ولاة الأمر تكون في المعروف، ولا يجوز الخروج عليهم إلا إذا ظهر كفر بواح عندنا فيه من الله برهان، مع القدرة وانتفاء المفسدة الأعظم.</p></section>
+  </div>
+
+  <div id="quiz" class="panel active">
+    <div id="setupCard" class="card">
+      <div class="ai-notice"><strong>تنبيه قبل الاختبار:</strong> هذا اختبار تدريبي، لا يغني عن حفظ ألفاظ المقرر.<span>استخدمه لاكتشاف مواضع الضعف، ثم ارجع إلى المصدر الرئيسي لحفظ التعاريف والألفاظ الدقيقة.</span></div>
+      <h2>إعداد الاختبار</h2>
+      <div class="controls">
+        <div>
+          <label for="unitFilter">الباب</label>
+          <select id="unitFilter"><option value="all">كل الأبواب</option></select>
+        </div>
+        <div>
+          <label for="typeFilter">نوع الأسئلة</label>
+          <select id="typeFilter"><option value="all">كل الأنواع</option><option value="mcq">اختيارات</option><option value="tf">صح وخطأ</option><option value="num">عدد / رقم</option></select>
+        </div>
+        <div>
+          <label for="countInput">عدد الأسئلة</label>
+          <input id="countInput" type="number" min="1" value="112">
+        </div>
+        <div>
+          <button onclick="startQuiz()">ابدأ الاختبار</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button onclick="quickStart(20)">اختبار سريع ٢٠ سؤال</button>
+        <button onclick="quickStart(40)">اختبار متوسط ٤٠ سؤال</button>
+        <button onclick="quickStart(QUESTIONS.length)">اختبار كامل: كل الأسئلة</button>
+        <button class="ghost" onclick="showTab('summary')">مراجعة الملخص أولًا</button>
+      </div>
+      <div class="helper">
+        <strong>توضيح:</strong> الافتراضي هو الاختبار في كل الأسئلة. اختر بابًا محددًا أو قلّل العدد إذا أردت مراجعة أسرع.
+      </div>
+    </div>
+
+    <div id="quizArea" class="card">
+      <div class="quiz-top">
+        <div class="meta">
+          <span class="badge" id="qUnit"></span>
+          <span class="badge" id="qType"></span>
+          <span class="badge" id="qCounter"></span>
+          <span class="badge" id="remainingCount"></span>
+          <span class="badge" id="scoreNow"></span>
+        </div>
+        <button id="markBtn" class="review-btn" onclick="toggleMark()">علّم للمراجعة ☆</button>
+      </div>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="questionText" class="question-title"></div>
+      <div id="answerArea"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="quiz-actions">
+        <button id="checkBtn" onclick="checkAnswer()">تصحيح الإجابة</button>
+        <button id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+        <button id="finishBtn" class="secondary" onclick="finishQuiz(true)">إنهاء الاختبار</button>
+      </div>
+    </div>
+
+    <div id="resultPanel" class="card">
+      <h2>النتيجة</h2>
+      <p class="hint">راجع التقرير حسب الأبواب، ثم أعد اختبار الأسئلة الخاطئة أو الأسئلة التي علمتها للمراجعة.</p>
+      <div class="result-grid">
+        <div class="result-box"><strong id="finalScore">0</strong>الدرجة</div>
+        <div class="result-box"><strong id="finalPercent">0%</strong>النسبة</div>
+        <div class="result-box"><strong id="finalCorrect">0</strong>صحيح</div>
+        <div class="result-box"><strong id="finalWrong">0</strong>خطأ</div>
+      </div>
+
+      <h3>تقرير حسب الأبواب</h3>
+      <div id="unitReport" class="unit-report-grid"></div>
+
+      <div class="quick-actions">
+        <button id="retryWrongBtn" class="danger" onclick="retryWrongOnly()">اختبرني في أخطائي فقط</button>
+        <button id="retryMarkedBtn" class="review-btn" onclick="retryMarkedOnly()">اختبرني في الأسئلة المعلّمة للمراجعة</button>
+        <button onclick="startQuiz()">إعادة بنفس الإعدادات</button>
+        <button class="ghost" onclick="showSetup()">اختبار جديد / تغيير الإعدادات</button>
+      </div>
+
+      <h3>أسئلة تحتاج مراجعة</h3>
+      <div id="markedReview"></div>
+
+      <h3>مراجعة الإجابات</h3>
+      <div id="review"></div>
+    </div>
+  </div>
+
+  <div id="bank" class="panel">
+    <div class="card">
+      <h2>بنك الأسئلة الكامل</h2>
+      <p class="hint">هذا القسم للمراجعة، ولا يُنصح بفتحه قبل أداء الاختبار إذا أردت قياسًا حقيقيًا.</p>
+      <div id="bankList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "مراتب الدين الثلاث هي:", "answer": 0, "explanation": "اللفظ المعتمد: الإسلام، الإيمان، الإحسان.", "options": ["الإسلام، الإيمان، الإحسان", "الإسلام، الإيمان، التقوى", "الإسلام، اليقين، الإحسان", "التوحيد، الإيمان، الإحسان"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "تعريف الإسلام هو:", "answer": 0, "explanation": "هذا تعريف الإسلام في المقرر.", "options": ["الاستسلام لله بالتوحيد، والانقياد له بالطاعة، والبراءة من الشرك وأهله", "تصديق القلب، وقول اللسان، وعمل الجوارح", "أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك", "التصديق الذي معه أمن وثقة"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "تعريف الإيمان هو:", "answer": 1, "explanation": "الإيمان: تصديق القلب، وقول اللسان، وعمل الجوارح.", "options": ["الاستسلام لله بالتوحيد، والانقياد له بالطاعة، والبراءة من الشرك وأهله", "تصديق القلب، وقول اللسان، وعمل الجوارح", "أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك", "التصديق الذي معه أمن وثقة"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "تعريف الإحسان هو:", "answer": 0, "explanation": "هذا لفظ الإحسان في حديث جبريل.", "options": ["أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك", "تصديق القلب، وقول اللسان، وعمل الجوارح", "الاستسلام لله بالتوحيد، والانقياد له بالطاعة", "الإيمان بكل ما يكون بعد الموت"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "num", "prompt": "عدد أركان الإسلام:", "answer": 5, "explanation": "أركان الإسلام خمسة."}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "num", "prompt": "عدد أركان الإيمان:", "answer": 6, "explanation": "أركان الإيمان ستة."}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "أركان الإسلام هي:", "answer": 0, "explanation": "هذه أركان الإسلام الخمسة.", "options": ["الشهادتان، إقامة الصلاة، إيتاء الزكاة، صيام رمضان، حج البيت", "الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر", "العلم، الكتابة، المشيئة، الخلق، الحشر", "الموت، القبر، البعث، الحشر، الحساب"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "أركان الإيمان هي:", "answer": 1, "explanation": "هذه أركان الإيمان الستة.", "options": ["الشهادتان، إقامة الصلاة، إيتاء الزكاة، صيام رمضان، حج البيت", "الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره", "العلم، الكتابة، المشيئة، الخلق، الإرادة، الحكمة", "الموت، القبر، البعث، الحشر، الميزان، الصراط"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "الإيمان في اللغة هو:", "answer": 0, "explanation": "المقرر يضبط الإيمان لغة بهذا القيد.", "options": ["التصديق الذي معه أمن وثقة", "التصديق المجرد من الأمن والثقة", "قول اللسان دون عمل القلب", "عمل الجوارح دون قول اللسان"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "الأعمال في مسمى الإيمان عند أهل السنة:", "answer": 0, "explanation": "الأعمال داخلة في مسمى الإيمان.", "options": ["داخلة فيه، وهي جزء منه وليست خارجة عنه", "خارجة عنه، وليست جزءًا منه", "تدخل في الإسلام ولا تدخل في الإيمان مطلقًا", "تدخل في الإحسان فقط ولا تدخل في الإيمان"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "أعلى شعب الإيمان في الحديث:", "answer": 0, "explanation": "أعلاها قول لا إله إلا الله.", "options": ["قول لا إله إلا الله", "إماطة الأذى عن الطريق", "الحياء", "إقامة الصلاة"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "أدنى شعب الإيمان في الحديث:", "answer": 0, "explanation": "أدناها إماطة الأذى عن الطريق.", "options": ["إماطة الأذى عن الطريق", "قول لا إله إلا الله", "الحياء", "الإيمان بالقدر"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "tf", "prompt": "الحياء شعبة من الإيمان.", "answer": true, "explanation": "هذا من حديث شعب الإيمان."}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "الإيمان عند أهل السنة:", "answer": 0, "explanation": "الإيمان يزيد وينقص.", "options": ["يزيد بالطاعة وينقص بالمعصية", "يزيد بالمعصية وينقص بالطاعة", "لا يزيد ولا ينقص", "يزيد فقط ولا ينقص"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "mcq", "prompt": "قاعدة الإسلام والإيمان هي:", "answer": 0, "explanation": "هذه القاعدة تحفظ بلفظها.", "options": ["إذا افترق الإسلام والإيمان اجتمعا، وإذا اجتمعا افترقا", "إذا افترق الإسلام والإيمان افترقا، وإذا اجتمعا اجتمعا", "الإسلام والإيمان لا يجتمعان ولا يفترقان", "الإسلام أعلى من الإيمان دائمًا"]}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "tf", "prompt": "إذا ذكر الإسلام والإيمان معًا فالإسلام يراد به الأعمال الظاهرة والإيمان يراد به الأعمال الباطنة.", "answer": true, "explanation": "هذا معنى القاعدة عند الاجتماع."}, {"unit": "مراتب الدين ومسائل الإيمان", "type": "tf", "prompt": "كل مؤمن مسلم، وليس كل مسلم مؤمنًا الإيمان الكامل.", "answer": true, "explanation": "الإيمان أعلى من الإسلام."}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "تسمى مسائل الإسلام والإيمان والكفر والنفاق بمسائل:", "answer": 0, "explanation": "الاصطلاح المعتمد: مسائل الأسماء والأحكام.", "options": ["الأسماء والأحكام", "الوعد والوعيد فقط", "الإمامة والخلافة", "القدر والإرادة"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "الأسماء في مسائل الأسماء والأحكام هي:", "answer": 0, "explanation": "المقصود الأسماء الشرعية.", "options": ["الأسماء الشرعية مثل المؤمن والمسلم والفاسق والكافر", "أسماء السور والآيات", "أسماء الصحابة والتابعين", "أسماء الفرق فقط"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "الأحكام في مسائل الأسماء والأحكام هي:", "answer": 0, "explanation": "الأحكام: أحكام أصحاب الأسماء.", "options": ["أحكام أصحاب هذه الأسماء في الدنيا والآخرة", "أحكام القراءة والتجويد", "أحكام البيع والربا فقط", "أحكام اللغة والإعراب"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "تنقسم الذنوب إلى:", "answer": 0, "explanation": "الذنوب صغائر وكبائر.", "options": ["صغائر وكبائر", "أسماء وأحكام", "وعد ووعيد", "كونية وشرعية"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "ضابط الكبيرة:", "answer": 0, "explanation": "هذا الضابط يحفظ بلفظه.", "options": ["كل ذنب ختمه الله بنار، أو غضب، أو لعنة، أو عذاب", "كل ذنب لم يذكر فيه وعيد", "كل مخالفة وقعت نسيانًا", "كل ما كان دون الصغيرة"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "مرتكب الكبيرة عند أهل السنة يقال فيه:", "answer": 0, "explanation": "هذه عبارة أهل السنة.", "options": ["مؤمن ناقص الإيمان، مؤمن بإيمانه فاسق بكبيرته", "مؤمن كامل الإيمان لا يضره ذنب", "كافر خارج من الملة مخلد في النار", "ليس بمؤمن ولا مسلم ولا كافر"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "tf", "prompt": "أهل السنة لا يكفرون مرتكب الكبيرة ولا يخرجونه من دائرة الإسلام.", "answer": true, "explanation": "هذا أصل الباب."}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "حكم مرتكب الكبيرة في الآخرة إذا مات ولم يتب:", "answer": 0, "explanation": "إن شاء الله عفا عنه وإن شاء عذبه ثم يخرجه من النار.", "options": ["تحت رحمة الله ومشيئته", "مخلد في النار قطعًا", "داخل الجنة قطعًا بلا احتمال عقوبة", "خارج عن مشيئة الله"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "الخوارج في مرتكب الكبيرة:", "answer": 0, "explanation": "الخوارج كفّروا عصاة الموحدين.", "options": ["أخرجوا عصاة الموحدين من الإسلام بالكلية", "قالوا هو مؤمن كامل الإيمان", "قالوا هو في منزلة بين المنزلتين", "قالوا هو تحت المشيئة ولا يكفر"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "المعتزلة في مرتكب الكبيرة:", "answer": 0, "explanation": "هذا قول المعتزلة.", "options": ["ليس بمؤمن ولا مسلم ولا كافر، لكنه في منزلة بين المنزلتين", "مؤمن كامل الإيمان", "كافر في الدنيا فقط لا في الآخرة", "مؤمن ناقص الإيمان"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "المرجئة في مرتكب الكبيرة:", "answer": 0, "explanation": "المرجئة قالوا لا يضر مع الإيمان ذنب.", "options": ["مؤمن كامل الإيمان", "كافر خارج من الملة", "في منزلة بين المنزلتين", "مؤمن بإيمانه فاسق بكبيرته"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "tf", "prompt": "الخوارج والمعتزلة أخذوا بنصوص الوعيد وتركوا نصوص الوعد.", "answer": true, "explanation": "لهذا يسمون الوعيدية."}, {"unit": "الكبيرة وحكم مرتكبها", "type": "tf", "prompt": "المرجئة أخذوا بنصوص الوعد وتركوا نصوص الوعيد.", "answer": true, "explanation": "هذا وجه انحراف المرجئة."}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "من أصول أهل السنة في الشهادة لمعين:", "answer": 0, "explanation": "هذه قاعدة الشهادة لمعين.", "options": ["لا يشهد لمعين بجنة أو نار إلا لمن شهد له الله أو رسوله ﷺ", "يشهد لكل صالح بعينه بالجنة", "يشهد لكل عاص بعينه بالنار", "لا يثبتون الجنة والنار"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "التوبة هي:", "answer": 0, "explanation": "هذا تعريف التوبة.", "options": ["الرجوع والعودة إلى الله تعالى والإنابة إليه", "ترك الذنب ظاهرًا مع الإصرار عليه باطنًا", "الندم فقط دون إقلاع", "الاستغفار باللسان فقط"]}, {"unit": "الكبيرة وحكم مرتكبها", "type": "num", "prompt": "عدد شروط التوبة إذا كانت في حق الله:", "answer": 3, "explanation": "الإقلاع، الندم، العزم ألا يعود."}, {"unit": "الكبيرة وحكم مرتكبها", "type": "mcq", "prompt": "إذا كانت المعصية تتعلق بحق آدمي فيضاف شرط:", "answer": 0, "explanation": "حقوق الآدميين لا بد فيها من البراءة من حق صاحبها.", "options": ["أن يبرأ من حق صاحبها", "أن يكتفي بالندم فقط", "أن يؤخر رد الحق إلى الآخرة", "أن يخفي المعصية ولا يرد الحق"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الكفر في اللغة أصله من:", "answer": 0, "explanation": "الكفر لغة: الستر والتغطية.", "options": ["الستر والتغطية", "القصد والطلب", "الرجوع والتحول", "الجمع والحشر"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الكفر في الاصطلاح:", "answer": 0, "explanation": "الكفر خلاف الإيمان وضده.", "options": ["خلاف الإيمان وضده", "التصديق الذي معه أمن وثقة", "إظهار الخير وإسرار الشر", "طريقة في الدين مخترعة"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الردة في الاصطلاح:", "answer": 0, "explanation": "هذا تعريف الردة.", "options": ["رجوع المسلم عن الإسلام إلى الكفر", "صرف نوع من العبادة لغير الله", "إظهار الخير وإسرار الشر", "طريقة في الدين مخترعة"]}, {"unit": "نواقض الإيمان", "type": "num", "prompt": "عدد أقسام الكفر:", "answer": 2, "explanation": "الكفر أكبر وأصغر."}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الكفر الأكبر:", "answer": 0, "explanation": "هذه صفات الكفر الأكبر.", "options": ["مخرج عن الملة، محبط للعمل، مخلد في النار في الآخرة", "لا يخرج عن الملة ولا يحبط العمل", "نفاق عملي لا يخلد صاحبه في النار", "ذنب صغير لا وعيد فيه"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الكفر الأصغر:", "answer": 0, "explanation": "هذه صفات الكفر الأصغر في المقرر.", "options": ["لا يخرج عن الملة، ولا يحبط العمل، ولا يخلد في النار في الآخرة", "مخرج عن الملة، مخلد في النار في الآخرة", "محبط لجميع العمل دائمًا", "هو الشرك الأكبر نفسه"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "من أمثلة الكفر الأصغر:", "answer": 0, "explanation": "هذه أمثلة أطلق عليها الكفر الأصغر.", "options": ["قتال المسلم، والطعن في الأنساب، والنياحة على الميت", "الإيمان بالله وملائكته وكتبه ورسله", "إقامة الصلاة وإيتاء الزكاة", "العلم والكتابة والمشيئة والخلق"]}, {"unit": "نواقض الإيمان", "type": "tf", "prompt": "التكفير أمر خطير، ولا يكفر إلا من كفره الله ورسوله.", "answer": true, "explanation": "التكفير حكم شرعي خطير."}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "تنزيل حكم الكفر على شخص معين يحتاج إلى:", "answer": 0, "explanation": "التكفير المعين يحتاج شروطًا وموانع.", "options": ["اجتماع الشروط وانتفاء الموانع", "مجرد الغضب منه", "مجرد شهرة الكلام عنه", "رأي الأكثرية فقط"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "من موانع التكفير:", "answer": 0, "explanation": "هذه الموانع المعتمدة.", "options": ["الجهل، الخطأ، النسيان، الإكراه، التأويل", "الغنى، الفقر، القوة، الضعف", "الصحة، المرض، السفر، الإقامة", "القراءة، الكتابة، الحفظ، الفهم"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الشرك في الاصطلاح:", "answer": 0, "explanation": "تعريف الشرك.", "options": ["ضد التوحيد، وهو صرف حق من حقوق الله أو نوع من العبادة لغير الله", "خلاف الإيمان وضده", "إظهار الخير وإسرار الشر", "رجوع المسلم عن الإسلام إلى الكفر"]}, {"unit": "نواقض الإيمان", "type": "num", "prompt": "عدد أقسام الشرك:", "answer": 2, "explanation": "الشرك أكبر وأصغر."}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الشرك الأكبر:", "answer": 0, "explanation": "هذا تعريف الشرك الأكبر.", "options": ["إثبات شريك لله تعالى تصرف له بعض أنواع العبادة", "ما نهى عنه الشرع وسماه شركًا ولم يبلغ رتبة العبادة", "النفاق العملي", "الكفر الأصغر فقط"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "الشرك الأصغر:", "answer": 0, "explanation": "هذا ضابط الشرك الأصغر.", "options": ["ما نهى عنه الشرع وسماه شركًا، وكان وسيلة إلى الشرك الأكبر، ولم يبلغ رتبة العبادة", "إثبات شريك لله تصرف له بعض أنواع العبادة", "النفاق الاعتقادي القلبي", "الردة عن الإسلام"]}, {"unit": "نواقض الإيمان", "type": "tf", "prompt": "الحلف بغير الله ويسير الرياء من أمثلة الشرك الأصغر.", "answer": true, "explanation": "ذكرهما المقرر ضمن الشرك الأصغر."}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "النفاق في الشرع يقال فيه:", "answer": 0, "explanation": "تعريف النفاق.", "options": ["إظهار الخير وإسرار الشر", "تصديق القلب وقول اللسان", "الاستسلام لله بالتوحيد", "كتابة المقادير في اللوح المحفوظ"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "النفاق الأكبر:", "answer": 0, "explanation": "النفاق الأكبر اعتقادي مخرج.", "options": ["مخرج من الملة، مخلد في النار، وهو النفاق الاعتقادي القلبي", "ليس مخرجًا من الملة، وهو النفاق العملي", "هو يسير الرياء فقط", "لا وعيد فيه"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "النفاق الأصغر:", "answer": 0, "explanation": "النفاق الأصغر عملي.", "options": ["ليس مخرجًا عن الملة، وهو النفاق العملي", "مخرج من الملة، مخلد في النار", "هو الشرك الأكبر", "هو الكفر الأكبر"]}, {"unit": "نواقض الإيمان", "type": "mcq", "prompt": "البدعة في الشرع:", "answer": 0, "explanation": "تعريف البدعة يحفظ بلفظه.", "options": ["طريقة في الدين مخترعة، تضاهي الطريقة الشرعية، يقصد بالسلوك عليها المبالغة في التعبد لله تعالى", "الإيمان بكل ما بعد الموت", "خلاف الإيمان وضده", "صرف العبادة لغير الله"]}, {"unit": "نواقض الإيمان", "type": "tf", "prompt": "كل بدعة ضلالة.", "answer": true, "explanation": "ورد هذا في الحديث."}, {"unit": "نواقض الإيمان", "type": "tf", "prompt": "البدع من أخطارها أنها تؤدي إلى إخفاء السنن ومحو آثارها.", "answer": true, "explanation": "هذا من أخطار البدع."}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "قال الإمام أحمد بن حنبل رحمه الله في القدر:", "answer": 0, "explanation": "هذه عبارة تحفظ.", "options": ["القدر قدرة الله على العباد", "القدر فعل العبد المستقل", "القدر هو الحشر فقط", "القدر هو النفاق العملي"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "num", "prompt": "عدد مراتب الإيمان بالقضاء والقدر:", "answer": 4, "explanation": "مراتب القدر أربع."}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "مراتب الإيمان بالقضاء والقدر هي:", "answer": 0, "explanation": "هذه مراتب القدر الأربع.", "options": ["العلم، الكتابة، المشيئة، الخلق", "الإسلام، الإيمان، الإحسان، التقوى", "الموت، القبر، البعث، الحشر", "الكفر، الشرك، النفاق، البدعة"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "مرتبة العلم:", "answer": 0, "explanation": "هذه مرتبة العلم.", "options": ["الإيمان بعلم الله تعالى القديم، الموصوف به أزلًا وأبدًا", "الإيمان بأن الله كتب المقادير في اللوح المحفوظ", "الإيمان بمشيئة الله النافذة", "الإيمان بأن الله خلق كل شيء"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "مرتبة الكتابة:", "answer": 0, "explanation": "هذه مرتبة الكتابة.", "options": ["الإيمان بأن الله كتب في اللوح المحفوظ مقادير الخلائق إلى يوم القيامة", "الإيمان بعلم الله القديم الموصوف به أزلًا وأبدًا", "الإيمان بمشيئة الله النافذة", "الإيمان بأن الله خلق كل شيء"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "مرتبة المشيئة:", "answer": 0, "explanation": "هذه مرتبة المشيئة.", "options": ["الإيمان بمشيئة الله النافذة وقدرته الشاملة، وأن ما شاء الله كان وما لم يشأ لم يكن", "الإيمان بأن الله كتب المقادير في اللوح المحفوظ", "الإيمان بأن الله خلق كل شيء", "الإيمان بسؤال القبر"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "مرتبة الخلق:", "answer": 0, "explanation": "هذه مرتبة الخلق.", "options": ["الإيمان بأن الله تعالى خلق كل شيء، ومن ذلك أفعال العباد", "الإيمان بعلم الله القديم فقط", "الإيمان بالشفاعة فقط", "الإيمان بالحوض فقط"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "الإرادة الكونية:", "answer": 0, "explanation": "هذه قاعدة الإرادة الكونية.", "options": ["تستلزم الوقوع، ولا تستلزم المحبة", "تستلزم المحبة، ولا تستلزم الوقوع", "لا تستلزم الوقوع ولا المحبة", "هي الإرادة الشرعية في كل وجه"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "الإرادة الشرعية:", "answer": 0, "explanation": "هذه قاعدة الإرادة الشرعية.", "options": ["تستلزم المحبة، ولا تستلزم الوقوع", "تستلزم الوقوع، ولا تستلزم المحبة", "لا تتعلق بما يحبه الله", "هي الإرادة الكونية في كل وجه"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "tf", "prompt": "المعاصي مما يريده الله كونًا ولا يريده شرعًا.", "answer": true, "explanation": "تقع كونًا ولا يحبها الله شرعًا."}, {"unit": "الإيمان بالقضاء والقدر", "type": "tf", "prompt": "الطاعات الواقعة مرادة كونًا وشرعًا.", "answer": true, "explanation": "وقعت بمشيئة الله وهي محبوبة له شرعًا."}, {"unit": "الإيمان بالقضاء والقدر", "type": "tf", "prompt": "يجوز الاحتجاج بالقدر على فعل المعاصي.", "answer": false, "explanation": "لا يجوز الاحتجاج بالقدر على المعاصي."}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "القدر يحتج به في:", "answer": 0, "explanation": "هذه قاعدة الباب.", "options": ["المصائب لا المعائب", "المعائب لا المصائب", "المعائب والمصائب مطلقًا", "المعاصي وترك الواجبات"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "tf", "prompt": "العبد فاعل على الحقيقة، وله مشيئة واختيار.", "answer": true, "explanation": "هذا مذهب أهل السنة."}, {"unit": "الإيمان بالقضاء والقدر", "type": "tf", "prompt": "مشيئة العبد وقدرته تخرجان عن مشيئة الله وقدرته.", "answer": false, "explanation": "لا تخرجان عن مشيئة الله وقدرته."}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "القدرية المجوسية تنفي مرتبتي:", "answer": 0, "explanation": "مع إثبات العلم والكتابة.", "options": ["المشيئة والخلق", "العلم والكتابة", "الموت والبعث", "الحوض والشفاعة"]}, {"unit": "الإيمان بالقضاء والقدر", "type": "mcq", "prompt": "الجبرية قالت إن الإنسان:", "answer": 0, "explanation": "هذا قول الجبرية.", "options": ["مجبور على فعله، ولا يعمل العمل باختياره وإرادته", "يخلق فعل نفسه استقلالًا", "لا يدخل تحت قضاء الله", "لا يحاسب على شيء"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "الإيمان باليوم الآخر هو:", "answer": 0, "explanation": "هذا تعريف جامع.", "options": ["الإيمان بكل ما ورد في كتاب الله وسنة نبيه ﷺ من أمور الموت والقبر وما يقع يوم القيامة", "الإيمان بمراتب القدر الأربع فقط", "الإيمان بمسائل الإمامة فقط", "الإيمان بمسائل الأسماء والأحكام فقط"]}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "استأثر الله تعالى بالعلم بوقت وقوع الساعة.", "answer": true, "explanation": "لا يعلم وقتها إلا الله."}, {"unit": "الإيمان باليوم الآخر", "type": "num", "prompt": "عدد أقسام مسائل اليوم الآخر حسب وقت وقوعها:", "answer": 3, "explanation": "قبل اليوم الآخر، وقت قيام الساعة، بعد القيامة."}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "ما كان قبل اليوم الآخر يشمل:", "answer": 0, "explanation": "هذا القسم الأول.", "options": ["الموت، وفتنة القبر، وأشراط الساعة", "الصراط، والحوض، والشفاعة", "الميزان، والجنة، والنار", "الإمامة، والبيعة، والخروج"]}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "يؤمن أهل السنة بالقبر وما يكون فيه من فتنة وسؤال.", "answer": true, "explanation": "هذا من مسائل البرزخ."}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "نعيم القبر وعذابه يقع على الروح والجسد معًا.", "answer": true, "explanation": "هذا تقرير أهل السنة."}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "أشراط الساعة هي:", "answer": 0, "explanation": "الأشراط هي العلامات.", "options": ["علاماتها", "أركانها", "موازينها", "شفاعاتها"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "من علامات الساعة الصغرى:", "answer": 0, "explanation": "بعثة النبي ﷺ من الصغرى.", "options": ["بعثة النبي ﷺ", "خروج المسيح الدجال", "طلوع الشمس من مغربها", "النار التي تحشر الناس"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "من علامات الساعة الكبرى:", "answer": 0, "explanation": "خروج الدجال من الكبرى.", "options": ["خروج المسيح الدجال", "تضييع الأمانة", "التطاول في البنيان", "ظهور الفتن"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "ينزل عيسى عليه السلام في آخر الزمان:", "answer": 0, "explanation": "هذه العبارة تقارب لفظ الباب.", "options": ["حكمًا عدلًا، يقتل المسيح الدجال، ويكسر الصليب، ويقتل الخنزير، ويضع الجزية", "ليقرر شريعة مستقلة عن شريعة محمد ﷺ", "لينفي البعث والحساب", "ليمنع ظهور العدل"]}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "طلوع الشمس من مغربها أوان انقطاع التوبة فلا تقبل بعدها.", "answer": true, "explanation": "هذا من مسائل العلامات الكبرى."}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "البعث عند أهل السنة:", "answer": 0, "explanation": "البعث يشمل الروح والجسد.", "options": ["بعث حقيقي يشمل روح الميت وجسده", "بعث للأرواح دون الأجساد", "أمر مجازي لا حقيقة له", "غير ثابت بنصوص الوحي"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "الحشر في اللغة بمعنى:", "answer": 0, "explanation": "والمراد حشر الخلائق إلى الموقف.", "options": ["الجمع", "الستر", "الإخفاء", "الاختراع"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "الميزان عند أهل السنة:", "answer": 0, "explanation": "أهل السنة يثبتون الميزان الحقيقي.", "options": ["ميزان حقيقي", "عبارة عن العدل فقط", "ليس من مسائل اليوم الآخر", "خاص بصحائف الكفار فقط"]}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "الصراط هو:", "answer": 0, "explanation": "الصراط جسر حقيقي.", "options": ["جسر منصوب على متن جهنم", "حوض النبي ﷺ", "صحائف الأعمال", "نهر في الجنة"]}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "الصراط أدق من الشعر وأحد من السيف.", "answer": true, "explanation": "هذه من صفاته."}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "يثبت أهل السنة الشفاعة في الآخرة بجميع أنواعها الثابتة في النصوص الشرعية.", "answer": true, "explanation": "الشفاعة ثابتة بنصوصها."}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "الحوض حق، ومن شرب منه لم يظمأ بعده أبدًا.", "answer": true, "explanation": "حوض النبي ﷺ حق."}, {"unit": "الإيمان باليوم الآخر", "type": "mcq", "prompt": "الجنة والنار:", "answer": 0, "explanation": "الجنة والنار حق وموجودتان الآن.", "options": ["حق، وهما مخلوقتان موجودتان الآن", "لم تخلقا بعد مطلقًا", "مجاز لا حقيقة له", "تفنيان قبل دخول أهلهما"]}, {"unit": "الإيمان باليوم الآخر", "type": "tf", "prompt": "الكفار خالدون في النار، وأما عصاة الموحدين فلا يخلدون فيها.", "answer": true, "explanation": "هذه قاعدة مهمة في الباب."}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "الصحابي هو:", "answer": 0, "explanation": "هذا تعريف الصحابي.", "options": ["كل من لقي النبي ﷺ مؤمنًا به، ومات على الإسلام، ولو تخللت ذلك ردة", "كل من رأى صحابيًا ومات بعده", "كل من ولد في زمن النبي ﷺ ولو لم يؤمن", "كل عالم من علماء المسلمين"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "tf", "prompt": "الصحابة هم نقلة الوحي وحفظة السنة.", "answer": true, "explanation": "والطعن فيهم طعن في الوحي الذي نقلوه."}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "أفضل الصحابة على الإطلاق:", "answer": 0, "explanation": "أفضلهم الخلفاء الراشدون.", "options": ["الخلفاء الراشدون", "أهل بدر فقط دون غيرهم", "من أسلم بعد الفتح فقط", "كل من جاء بعد الصحابة"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "ترتيب الخلفاء الراشدين في الفضل:", "answer": 0, "explanation": "هذا ترتيب أهل السنة.", "options": ["أبو بكر، ثم عمر، ثم عثمان، ثم علي رضي الله عنهم", "علي، ثم عثمان، ثم عمر، ثم أبو بكر رضي الله عنهم", "عمر، ثم أبو بكر، ثم علي، ثم عثمان رضي الله عنهم", "عثمان، ثم علي، ثم أبو بكر، ثم عمر رضي الله عنهم"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "tf", "prompt": "من أسلم قبل فتح مكة خير ممن أسلم بعدها.", "answer": true, "explanation": "هذا من التفاضل المذكور."}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "من أصول أهل السنة في الصحابة:", "answer": 0, "explanation": "هذه قاعدة الباب.", "options": ["سلامة قلوبهم وألسنتهم لأصحاب رسول الله ﷺ", "سب الصحابة وذمهم", "تكفير جمهور الصحابة", "ترك الترضي عنهم"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "معنى سلامة القلوب والألسنة للصحابة:", "answer": 0, "explanation": "هذا هو المعنى المعتمد.", "options": ["محبتهم، والترضي عنهم، والاستغفار لهم، والإمساك عما شجر بينهم", "ذكر عيوبهم وتتبع زلاتهم", "الغلو في بعضهم وسب الباقين", "نصب العداوة لآل البيت"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "tf", "prompt": "أهل السنة لا يعتقدون عصمة الصحابة من الخطأ.", "answer": true, "explanation": "هم مجتهدون، وليسوا معصومين."}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "الروافض:", "answer": 0, "explanation": "هذا وصف الروافض في الباب.", "options": ["غلوا في حق آل البيت وجفوا في حق بقية الصحابة", "جفوا في حق آل البيت ونصبوا لهم العداوة", "هم أهل السنة والجماعة", "قالوا بالمنزلة بين المنزلتين"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "النواصب:", "answer": 0, "explanation": "هذا وصف النواصب.", "options": ["جفوا في حق آل البيت ونصبوا لهم العداوة", "غلوا في حق آل البيت وجفوا في حق الصحابة", "أخرجوا عصاة الموحدين من الإسلام", "قالوا بأن العبد مجبور"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "المراد بآل بيت النبي ﷺ في النصوص الشرعية:", "answer": 0, "explanation": "هذا ضبط آل البيت.", "options": ["من تحرم عليهم الصدقة", "جميع قريش بلا تفصيل", "جميع العرب بلا تفصيل", "كل مسلم صالح"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "من آل بيت النبي ﷺ الذين تحرم عليهم الصدقة:", "answer": 0, "explanation": "هؤلاء من بني هاشم ويلحق بهم بنو المطلب.", "options": ["آل علي، وآل جعفر، وآل عقيل، وآل العباس", "الخوارج، والمعتزلة، والمرجئة", "القدرية، والجبرية، والجهمية", "كل من أسلم بعد الفتح"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "tf", "prompt": "يدخل أزواج النبي ﷺ في أهل بيته بدلالة القرآن والسنة.", "answer": true, "explanation": "هذا من المعتمد."}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "الإمامة في الاصطلاح:", "answer": 0, "explanation": "تعريف الإمامة.", "options": ["خلافة عن صاحب الشرع في حراسة الدين وسياسة الدنيا به", "إظهار الخير وإسرار الشر", "طريقة في الدين مخترعة", "بعث حقيقي يشمل الروح والجسد"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "num", "prompt": "عدد طرق انعقاد الإمامة:", "answer": 3, "explanation": "العهد، اختيار أهل الحل والعقد، القهر والغلبة."}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "طرق انعقاد الإمامة هي:", "answer": 0, "explanation": "هذه الطرق الثلاث المذكورة.", "options": ["بعهد الإمام لمن يخلفه، وباختيار أهل الحل والعقد، وبطريق القهر والغلبة", "بالرؤيا، والقرعة، واختيار كل فرد لنفسه", "بالنسب فقط، والغنى فقط، والقوة فقط", "بالعلم فقط، والعبادة فقط، والسفر فقط"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "طاعة ولاة الأمر تكون في:", "answer": 0, "explanation": "الطاعة في المعروف.", "options": ["المعروف", "المعصية", "كل أمر بلا استثناء", "الظلم فقط"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "mcq", "prompt": "لا يجوز الخروج على ولاة الأمر إلا إذا ظهر منهم:", "answer": 0, "explanation": "هذه العبارة تضبط الاستثناء.", "options": ["كفر بواح عندنا فيه من الله برهان، مع القدرة وانتفاء المفسدة الأعظم", "ظلم يسير أو تقصير دنيوي", "اختلاف في الرأي", "ترك مستحب من المستحبات"]}, {"unit": "الصحابة والقرابة والإمامة", "type": "tf", "prompt": "يرى أهل السنة الصلاة خلف ولي الأمر برًا كان أو فاجرًا، والحج والجهاد معه.", "answer": true, "explanation": "هذه من مسائل الإمامة."}, {"unit": "الصحابة والقرابة والإمامة", "type": "tf", "prompt": "من خرج على الإمام وسل سيفه على المسلمين لا تسبى نساؤه ولا تؤخذ أمواله ولا يقتل أسيره.", "answer": true, "explanation": "هذه من أحكام الخارج المذكورة."}];
+let quiz = [];
+let idx = 0;
+let score = 0;
+let selected = null;
+let answered = false;
+let history = [];
+let marked = new Set();
+let lastWrongQuestions = [];
+let lastMarkedQuestions = [];
+
+function setTheme(theme){
+  document.body.setAttribute('data-theme', theme);
+  try { localStorage.setItem('aqeeda4Theme', theme); } catch(e) {}
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if(icon && label){
+    if(theme === 'dark') { icon.textContent = '☀️'; label.textContent = 'الوضع الفاتح'; }
+    else { icon.textContent = '🌙'; label.textContent = 'الوضع الليلي'; }
+  }
+}
+function toggleTheme(){
+  const current = document.body.getAttribute('data-theme') || 'dark';
+  setTheme(current === 'dark' ? 'light' : 'dark');
+}
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map = {summary:0, quiz:1, bank:2};
+  document.querySelectorAll('.tab')[map[id]].classList.add('active');
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function typeLabel(t){ return t === 'mcq' ? 'اختيارات' : (t === 'tf' ? 'صح وخطأ' : 'عدد / رقم'); }
+function init(){
+  setTheme((()=>{try{return localStorage.getItem('aqeeda4Theme')}catch(e){return null}})() || 'dark');
+  document.getElementById('heroQuestionCount').textContent = QUESTIONS.length + ' سؤالًا';
+  document.getElementById('countInput').value = QUESTIONS.length;
+  document.getElementById('countInput').max = QUESTIONS.length;
+  const units = [...new Set(QUESTIONS.map(q => q.unit))];
+  const unitSel = document.getElementById('unitFilter');
+  units.forEach(u => {
+    const opt = document.createElement('option');
+    opt.value = u;
+    opt.textContent = u;
+    unitSel.appendChild(opt);
+  });
+  document.getElementById('setupCard').style.display = 'block';
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'none';
+  renderBank();
+}
+function quickStart(count){
+  document.getElementById('unitFilter').value = 'all';
+  document.getElementById('typeFilter').value = 'all';
+  document.getElementById('countInput').value = count;
+  startQuiz();
+}
+function startQuiz(customPool=null){
+  const unit = document.getElementById('unitFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  let pool = customPool ? customPool.slice() : QUESTIONS.filter(q => (unit === 'all' || q.unit === unit) && (type === 'all' || q.type === type));
+  if(!pool.length){ alert('لا توجد أسئلة بهذا الاختيار.'); return; }
+  let count = customPool ? pool.length : parseInt(document.getElementById('countInput').value || String(pool.length), 10);
+  count = Math.max(1, Math.min(count, pool.length));
+  quiz = shuffle(pool).slice(0, count).map((q, i) => ({...q, _runId: i + '-' + Math.random().toString(36).slice(2)}));
+  idx = 0; score = 0; selected = null; answered = false; history = []; marked = new Set();
+
+  document.getElementById('setupCard').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  showTab('quiz');
+  renderQuestion();
+  setTimeout(() => document.getElementById('quizArea').scrollIntoView({behavior:'smooth', block:'start'}), 50);
+}
+function showSetup(){
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'none';
+  document.getElementById('setupCard').style.display = 'block';
+  showTab('quiz');
+  setTimeout(() => document.getElementById('setupCard').scrollIntoView({behavior:'smooth', block:'start'}), 50);
+}
+function renderQuestion(){
+  answered = false; selected = null;
+  const q = quiz[idx];
+  document.getElementById('qUnit').textContent = q.unit;
+  document.getElementById('qType').textContent = typeLabel(q.type);
+  document.getElementById('qCounter').textContent = `السؤال ${idx + 1} من ${quiz.length}`;
+  document.getElementById('remainingCount').textContent = `المتبقي: ${quiz.length - idx - 1}`;
+  document.getElementById('scoreNow').textContent = `الصحيح: ${score}`;
+  document.getElementById('progressBar').style.width = `${(idx / quiz.length) * 100}%`;
+  document.getElementById('questionText').textContent = q.prompt;
+
+  updateMarkButton();
+
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'feedback';
+  feedback.innerHTML = '';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const area = document.getElementById('answerArea');
+  area.innerHTML = '';
+
+  if(q.type === 'mcq'){
+    const opts = shuffle(q.options.map((text, i) => ({text, original:i})));
+    const wrap = document.createElement('div');
+    wrap.className = 'options';
+    opts.forEach(o => {
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.textContent = o.text;
+      div.dataset.original = o.original;
+      div.onclick = () => {
+        if(answered) return;
+        selected = o.original;
+        document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+      };
+      wrap.appendChild(div);
+    });
+    area.appendChild(wrap);
+  } else if(q.type === 'tf'){
+    const wrap = document.createElement('div');
+    wrap.className = 'options';
+    [['صح', true], ['خطأ', false]].forEach(o => {
+      const div = document.createElement('div');
+      div.className = 'option';
+      div.textContent = o[0];
+      div.dataset.value = o[1];
+      div.onclick = () => {
+        if(answered) return;
+        selected = o[1];
+        document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+      };
+      wrap.appendChild(div);
+    });
+    area.appendChild(wrap);
+  } else {
+    area.innerHTML = '<div class="num-input"><label>اكتب العدد:</label><input id="numAnswer" type="number" min="0" step="1"></div>';
+  }
+}
+function toggleMark(){
+  const q = quiz[idx];
+  if(marked.has(q._runId)) marked.delete(q._runId);
+  else marked.add(q._runId);
+  updateMarkButton();
+}
+function updateMarkButton(){
+  const q = quiz[idx];
+  const btn = document.getElementById('markBtn');
+  if(marked.has(q._runId)) {
+    btn.textContent = 'معلّم للمراجعة ★';
+    btn.classList.add('success');
+  } else {
+    btn.textContent = 'علّم للمراجعة ☆';
+    btn.classList.remove('success');
+  }
+}
+function checkAnswer(){
+  if(answered) return;
+  const q = quiz[idx];
+  if(q.type === 'num'){
+    const input = document.getElementById('numAnswer');
+    if(!input.value){ alert('اكتب العدد أولًا.'); return; }
+    selected = Number(input.value);
+  } else if(selected === null) {
+    alert('اختر إجابة أولًا.');
+    return;
+  }
+
+  answered = true;
+  const correct = q.type === 'num' ? Number(selected) === Number(q.answer) : selected === q.answer;
+  if(correct) score++;
+
+  const correctText = q.type === 'mcq' ? q.options[q.answer] : (q.type === 'tf' ? (q.answer ? 'صح' : 'خطأ') : q.answer);
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback ' + (correct ? 'ok' : 'bad');
+  fb.innerHTML = `<strong>${correct ? 'إجابة صحيحة' : 'إجابة غير صحيحة'}</strong><br>الإجابة الصحيحة: <b>${correctText}</b><br>${q.explanation || ''}`;
+
+  document.querySelectorAll('.option').forEach(el => {
+    if(q.type === 'mcq'){
+      if(Number(el.dataset.original) === q.answer) el.classList.add('correct');
+      else if(Number(el.dataset.original) === selected) el.classList.add('wrong');
+    } else if(q.type === 'tf'){
+      const val = el.dataset.value === 'true';
+      if(val === q.answer) el.classList.add('correct');
+      else if(val === selected) el.classList.add('wrong');
+    }
+  });
+
+  history.push({...q, selected, correct, marked: marked.has(q._runId)});
+  document.getElementById('scoreNow').textContent = `الصحيح: ${score}`;
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').textContent = idx === quiz.length - 1 ? 'عرض النتيجة' : 'السؤال التالي';
+}
+function nextQuestion(){
+  if(idx < quiz.length - 1){ idx++; renderQuestion(); }
+  else finishQuiz(false);
+}
+function finishQuiz(manual=false){
+  if(!quiz.length) return;
+  if(manual && history.length === 0 && idx === 0 && !answered){
+    if(confirm('لم تُصحح أي إجابة بعد. هل تريد إنهاء الاختبار والعودة للإعدادات؟')) showSetup();
+    return;
+  }
+  if(manual && (idx < quiz.length - 1 || !answered)){
+    if(!confirm('هل تريد إنهاء الاختبار الآن وعرض النتيجة للأسئلة التي تم تصحيحها فقط؟')) return;
+  }
+
+  document.getElementById('quizArea').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'block';
+  document.getElementById('setupCard').style.display = 'block';
+
+  const attempted = history.length || 0;
+  const safeAttempted = Math.max(attempted, 1);
+  const percent = Math.round((score / safeAttempted) * 100);
+  document.getElementById('finalScore').textContent = `${score} / ${safeAttempted}`;
+  document.getElementById('finalPercent').textContent = percent + '%';
+  document.getElementById('finalCorrect').textContent = score;
+  document.getElementById('finalWrong').textContent = safeAttempted - score;
+
+  lastWrongQuestions = history.filter(h => !h.correct).map(h => stripRuntime(h));
+  lastMarkedQuestions = quiz.filter(q => marked.has(q._runId)).map(q => stripRuntime(q));
+
+  renderUnitReport();
+  renderMarkedReview();
+  renderReview();
+
+  document.getElementById('retryWrongBtn').style.display = lastWrongQuestions.length ? 'inline-block' : 'none';
+  document.getElementById('retryMarkedBtn').style.display = lastMarkedQuestions.length ? 'inline-block' : 'none';
+
+  setTimeout(() => document.getElementById('resultPanel').scrollIntoView({behavior:'smooth', block:'start'}), 50);
+}
+function stripRuntime(q){
+  const copy = {...q};
+  delete copy._runId; delete copy.selected; delete copy.correct; delete copy.marked;
+  return copy;
+}
+function renderUnitReport(){
+  const box = document.getElementById('unitReport');
+  box.innerHTML = '';
+  const data = {};
+  history.forEach(h => {
+    if(!data[h.unit]) data[h.unit] = {total:0, correct:0};
+    data[h.unit].total++;
+    if(h.correct) data[h.unit].correct++;
+  });
+  if(!Object.keys(data).length){
+    box.innerHTML = '<p class="hint">لا توجد أسئلة مصححة بعد.</p>';
+    return;
+  }
+  Object.entries(data).forEach(([unit, d]) => {
+    const pct = Math.round((d.correct / d.total) * 100);
+    const div = document.createElement('div');
+    div.className = 'unit-box ' + (pct < 70 ? 'weak' : 'good');
+    div.innerHTML = `<strong>${d.correct}/${d.total}</strong><div>${unit}</div><span class="small">${pct}%</span>`;
+    box.appendChild(div);
+  });
+}
+function renderMarkedReview(){
+  const box = document.getElementById('markedReview');
+  box.innerHTML = '';
+  if(!lastMarkedQuestions.length){
+    box.innerHTML = '<p class="hint">لم تُعلّم أي سؤال للمراجعة.</p>';
+    return;
+  }
+  lastMarkedQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-item marked';
+    div.innerHTML = `<b>${i+1}. ${q.prompt}</b><br><span class="small">${q.unit} - ${typeLabel(q.type)}</span>`;
+    box.appendChild(div);
+  });
+}
+function renderReview(){
+  const box = document.getElementById('review');
+  box.innerHTML = '';
+  if(!history.length){
+    box.innerHTML = '<p class="hint">لم تُصحح أي إجابة في هذا الاختبار.</p>';
+    return;
+  }
+  history.forEach((h, i) => {
+    const correctText = h.type === 'mcq' ? h.options[h.answer] : (h.type === 'tf' ? (h.answer ? 'صح' : 'خطأ') : h.answer);
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (h.correct ? 'ok' : 'bad') + (marked.has(h._runId) ? ' marked' : '');
+    div.innerHTML = `<b>${i+1}. ${h.prompt}</b><br><span class="small">${h.unit} - ${typeLabel(h.type)}</span><br>الصحيح: <b>${correctText}</b><br>${h.explanation || ''}`;
+    box.appendChild(div);
+  });
+}
+function retryWrongOnly(){
+  if(!lastWrongQuestions.length){ alert('لا توجد أخطاء لإعادة اختبارها.'); return; }
+  startQuiz(lastWrongQuestions);
+}
+function retryMarkedOnly(){
+  if(!lastMarkedQuestions.length){ alert('لا توجد أسئلة معلّمة للمراجعة.'); return; }
+  startQuiz(lastMarkedQuestions);
+}
+function renderBank(){
+  const bank = document.getElementById('bankList');
+  const grouped = {};
+  QUESTIONS.forEach(q => { grouped[q.unit] ||= []; grouped[q.unit].push(q); });
+  bank.innerHTML = '';
+  Object.keys(grouped).forEach(unit => {
+    const sec = document.createElement('section');
+    sec.className = 'summary-section';
+    sec.innerHTML = `<h2>${unit} <span class="badge">${grouped[unit].length} سؤال</span></h2>`;
+    grouped[unit].forEach((q,i) => {
+      const ans = q.type === 'mcq' ? q.options[q.answer] : (q.type === 'tf' ? (q.answer ? 'صح' : 'خطأ') : q.answer);
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `<b>${i+1}. ${q.prompt}</b><br><span class="small">${typeLabel(q.type)}</span><br>الإجابة: <b>${ans}</b>`;
+      sec.appendChild(div);
+    });
+    bank.appendChild(sec);
+  });
+}
+init();
+</script>
+</body>
+</html>
